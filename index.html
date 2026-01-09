@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets - I</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .red-flag-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .red-flag-table tr {
+            transition: all 0.3s ease;
+        }
+        
+        .red-flag-table tr:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .red-flag-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .red-flag-table .number {
+            font-weight: bold;
+            color: #e74c3c;
+            width: 50px;
+            font-size: 1.2rem;
+        }
+        
+        .red-flag-table .text {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .red-flag-table .text:hover {
+            color: #e74c3c;
+            transform: translateX(5px);
+        }
+        
+        .red-flag-table .image-cell {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .red-flag-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 2s ease;
+            animation: hueRotate 10s infinite alternate;
+        }
+        
+        @keyframes hueRotate {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(150%);
+                box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(100%);
+                box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+            }
+        }
+        
+        .red-flag-image:hover {
+            transform: scale(1.1);
+        }
+        
+        .controls {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .voice-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .voice-btn.active {
+            background: #27ae60;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Red Flag Alphabets</h1>
+            <div class="subtitle">Mga Babala sa Relasyon - Letrang I</div>
+        </header>
+        
+        <div class="controls">
+            <button class="voice-btn" id="maleVoiceBtn">Boses ng Lalaki</button>
+            <button class="voice-btn" id="femaleVoiceBtn">Boses ng Babae</button>
+        </div>
+        
+        <table class="red-flag-table">
+            <tr>
+                <td class="number">1</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/iwan1/100/100.jpg" alt="Iwan" class="red-flag-image"></td>
+                <td class="text" data-text="Iwan">Iwan</td>
+            </tr>
+            <tr>
+                <td class="number">2</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/kasal2/100/100.jpg" alt="Isang kasal pero lahat ex" class="red-flag-image"></td>
+                <td class="text" data-text="Isang kasal pero lahat ex">Isang kasal pero lahat ex</td>
+            </tr>
+            <tr>
+                <td class="number">3</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/kasal3/100/100.jpg" alt="Isang kasal dadami ex mo" class="red-flag-image"></td>
+                <td class="text" data-text="Isang kasal dadami ex mo">Isang kasal dadami ex mo</td>
+            </tr>
+            <tr>
+                <td class="number">4</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/kasal4/100/100.jpg" alt="Isang kasal pero ayaw nya na" class="red-flag-image"></td>
+                <td class="text" data-text="Isang kasal pero ayaw nya na">Isang kasal pero ayaw nya na</td>
+            </tr>
+            <tr>
+                <td class="number">5</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/insecure5/100/100.jpg" alt="Insecure" class="red-flag-image"></td>
+                <td class="text" data-text="Insecure">Insecure</td>
+            </tr>
+            <tr>
+                <td class="number">6</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/inagawan6/100/100.jpg" alt="Inagawan ako" class="red-flag-image"></td>
+                <td class="text" data-text="Inagawan ako">Inagawan ako</td>
+            </tr>
+            <tr>
+                <td class="number">7</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/kaibigan7/100/100.jpg" alt="Isang kaibigan isang jowa" class="red-flag-image"></td>
+                <td class="text" data-text="Isang kaibigan isang jowa">Isang kaibigan isang jowa</td>
+            </tr>
+            <tr>
+                <td class="number">8</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/inggit8/100/100.jpg" alt="Inggit kasi may iba" class="red-flag-image"></td>
+                <td class="text" data-text="Inggit kasi may iba">Inggit kasi may iba</td>
+            </tr>
+            <tr>
+                <td class="number">9</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/incineration9/100/100.jpg" alt="Incineration" class="red-flag-image"></td>
+                <td class="text" data-text="Incineration">Incineration</td>
+            </tr>
+            <tr>
+                <td class="number">10</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/iniistalk10/100/100.jpg" alt="Iniistalk si ex na may iba" class="red-flag-image"></td>
+                <td class="text" data-text="Iniistalk si ex na may iba">Iniistalk si ex na may iba</td>
+            </tr>
+            <tr>
+                <td class="number">11</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/imbitado11/100/100.jpg" alt="Imbitado si ex hindi makamove on" class="red-flag-image"></td>
+                <td class="text" data-text="Imbitado si ex hindi makamove on">Imbitado si ex hindi makamove on</td>
+            </tr>
+            <tr>
+                <td class="number">12</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/introvert12/100/100.jpg" alt="Introvert" class="red-flag-image"></td>
+                <td class="text" data-text="Introvert">Introvert</td>
+            </tr>
+            <tr>
+                <td class="number">13</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/introvert13/100/100.jpg" alt="Introvert isang ex" class="red-flag-image"></td>
+                <td class="text" data-text="Introvert isang ex">Introvert isang ex</td>
+            </tr>
+            <tr>
+                <td class="number">14</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/iniiwasan14/100/100.jpg" alt="Iniiwasan" class="red-flag-image"></td>
+                <td class="text" data-text="Iniiwasan">Iniiwasan</td>
+            </tr>
+            <tr>
+                <td class="number">15</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/iwan15/100/100.jpg" alt="Iwan sa ere si ex na may third party" class="red-flag-image"></td>
+                <td class="text" data-text="Iwan sa ere si ex na may third party">Iwan sa ere si ex na may third party</td>
+            </tr>
+            <tr>
+                <td class="number">16</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/indecisive16/100/100.jpg" alt="Indecisive" class="red-flag-image"></td>
+                <td class="text" data-text="Indecisive">Indecisive</td>
+            </tr>
+            <tr>
+                <td class="number">17</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/impiyerno17/100/100.jpg" alt="Impiyerno si ex" class="red-flag-image"></td>
+                <td class="text" data-text="Impiyerno si ex">Impiyerno si ex</td>
+            </tr>
+            <tr>
+                <td class="number">18</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/ignore18/100/100.jpg" alt="Ignore si ex" class="red-flag-image"></td>
+                <td class="text" data-text="Ignore si ex">Ignore si ex</td>
+            </tr>
+            <tr>
+                <td class="number">19</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/isnab19/100/100.jpg" alt="Isnab" class="red-flag-image"></td>
+                <td class="text" data-text="Isnab">Isnab</td>
+            </tr>
+            <tr>
+                <td class="number">20</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/infatuation20/100/100.jpg" alt="Infatuation" class="red-flag-image"></td>
+                <td class="text" data-text="Infatuation">Infatuation</td>
+            </tr>
+            <tr>
+                <td class="number">21</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/imbalance21/100/100.jpg" alt="Imbalance" class="red-flag-image"></td>
+                <td class="text" data-text="Imbalance">Imbalance</td>
+            </tr>
+            <tr>
+                <td class="number">22</td>
+                <td class="image-cell"><img src="https://picsum.photos/seed/inayos22/100/100.jpg" alt="Inayos ayaw nya na ayusin" class="red-flag-image"></td>
+                <td class="text" data-text="Inayos ayaw nya na ayusin">Inayos ayaw nya na ayusin</td>
+            </tr>
+        </table>
+        
+        <footer>
+            <p>© 2026 Red Flag Alphabets - I</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            // Load voices
+            let voices = [];
+            let selectedVoice = null;
+            let isMaleVoice = true;
+            
+            function loadVoices() {
+                voices = window.speechSynthesis.getVoices();
+                
+                // Find Filipino voices if available, otherwise use English
+                const filipinoVoices = voices.filter(voice => voice.lang.includes('fil') || voice.lang.includes('tl'));
+                
+                if (filipinoVoices.length > 0) {
+                    // Use Filipino voices
+                    const maleFilipino = filipinoVoices.find(voice => voice.name.toLowerCase().includes('male'));
+                    const femaleFilipino = filipinoVoices.find(voice => voice.name.toLowerCase().includes('female'));
+                    
+                    if (maleFilipino) {
+                        selectedVoice = maleFilipino;
+                        isMaleVoice = true;
+                        document.getElementById('maleVoiceBtn').classList.add('active');
+                    } else if (femaleFilipino) {
+                        selectedVoice = femaleFilipino;
+                        isMaleVoice = false;
+                        document.getElementById('femaleVoiceBtn').classList.add('active');
+                    } else {
+                        selectedVoice = filipinoVoices[0];
+                        isMaleVoice = true;
+                        document.getElementById('maleVoiceBtn').classList.add('active');
+                    }
+                } else {
+                    // Use English voices as fallback
+                    const maleEnglish = voices.find(voice => voice.name.includes('Male') || voice.name.includes('David'));
+                    const femaleEnglish = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Karen') || voice.name.includes('Samantha'));
+                    
+                    if (maleEnglish) {
+                        selectedVoice = maleEnglish;
+                        isMaleVoice = true;
+                        document.getElementById('maleVoiceBtn').classList.add('active');
+                    } else if (femaleEnglish) {
+                        selectedVoice = femaleEnglish;
+                        isMaleVoice = false;
+                        document.getElementById('femaleVoiceBtn').classList.add('active');
+                    } else {
+                        selectedVoice = voices[0];
+                        isMaleVoice = true;
+                        document.getElementById('maleVoiceBtn').classList.add('active');
+                    }
+                }
+            }
+            
+            // Load voices when available
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+            
+            // Function to speak text
+            function speakText(text) {
+                if (!selectedVoice) {
+                    showNotification('Hindi available ang voice synthesis. Subukan mo ulit.');
+                    return;
+                }
+                
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new speech utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = selectedVoice;
+                utterance.rate = 0.9; // Slightly slower for better clarity
+                utterance.pitch = isMaleVoice ? 0.9 : 1.1; // Different pitch for male/female
+                utterance.volume = 1;
+                
+                // Speak the text
+                window.speechSynthesis.speak(utterance);
+                
+                // Show notification
+                showNotification(`Sinasalita ngayon: "${text}"`);
+            }
+            
+            // Add click event to all text cells
+            const textCells = document.querySelectorAll('.text');
+            textCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                });
+            });
+            
+            // Voice selection buttons
+            document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+                isMaleVoice = true;
+                this.classList.add('active');
+                document.getElementById('femaleVoiceBtn').classList.remove('active');
+                
+                // Find male voice
+                const maleVoices = voices.filter(voice => 
+                    voice.name.toLowerCase().includes('male') || 
+                    voice.name.toLowerCase().includes('david') ||
+                    voice.name.toLowerCase().includes('alex')
+                );
+                
+                if (maleVoices.length > 0) {
+                    selectedVoice = maleVoices[0];
+                } else {
+                    selectedVoice = voices[0];
+                }
+                
+                showNotification('Napili ang boses ng lalaki');
+            });
+            
+            document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+                isMaleVoice = false;
+                this.classList.add('active');
+                document.getElementById('maleVoiceBtn').classList.remove('active');
+                
+                // Find female voice
+                const femaleVoices = voices.filter(voice => 
+                    voice.name.toLowerCase().includes('female') || 
+                    voice.name.toLowerCase().includes('karen') ||
+                    voice.name.toLowerCase().includes('samantha') ||
+                    voice.name.toLowerCase().includes('siri')
+                );
+                
+                if (femaleVoices.length > 0) {
+                    selectedVoice = femaleVoices[0];
+                } else {
+                    selectedVoice = voices[0];
+                }
+                
+                showNotification('Napili ang boses ng babae');
+            });
+            
+            // Notification function
+            function showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        } else {
+            // Browser doesn't support speech synthesis
+            showNotification('Hindi suportado ng browser mo ang text-to-speech feature.');
+        }
+    </script>
+</body>
+</html>
